@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/CSS.css">
+    <script src="/JSC.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Student Management System</h1>
+        <p>Register, organize and manage student records</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Register a Student</h2>
+
+            <form id="studentForm">
+                <label for="studentId">Student ID</label>
+                <input id="studentId" type="text"
+                       placeholder="e.g. ST001" required>
+
+                <label for="fullName">Full Name</label>
+                <input id="fullName" type="text"
+                       placeholder="Enter full name" required>
+
+                <label for="studentClass">Class</label>
+                <input id="studentClass" type="text"
+                       placeholder="e.g. S6 MCE" required>
+
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="email">Email (optional)</label>
+                <input id="email" type="email"
+                       placeholder="student@example.com">
+
+                <button type="submit" id="submitBtn">
+                    Add Student
+                </button>
+                <button type="button" id="cancelBtn" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>Student Records</h2>
+
+            <input id="searchInput" type="search"
+                   placeholder="Search by student ID or name">
+
+            <p>Total students: <strong id="totalStudents">0</strong></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Class</th>
+                            <th>Gender</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="6">No students registered yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Management System | School Project</p>
+    </footer>
+</body>
+</html>
